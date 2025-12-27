@@ -3,12 +3,15 @@ import { useEffect, useState } from 'react';
 import './App.css';
 import TaskColumns from './TaskColumns';
 import TaskForm from './TaskForm';
+import { Route, Routes,  useNavigate } from 'react-router-dom';
+import Welcome from './Welcome';
+import Dashboard from './Dashboard';
 
 const oldTasks= localStorage.getItem('tasks')
 function App() {
 
 
-
+  const navigate = useNavigate();
   const [task, setTasks]= useState(oldTasks ? JSON.parse(oldTasks) : []);
   const [activateCard, setActivateCard]=useState(null);
 
@@ -34,12 +37,13 @@ function App() {
   return (
   <>
   <div>
-    <TaskForm setTasks={setTasks}/>
-    <div className='app_main'>
-    <TaskColumns section='To do' task={task} handleDelete={handleDelete} setActivateCard={setActivateCard} onDrop={onDrop}/>
-    <TaskColumns section='Doing' task={task} handleDelete={handleDelete} setActivateCard={setActivateCard} onDrop={onDrop}/>
-    <TaskColumns section='Done' task={task} handleDelete={handleDelete} setActivateCard={setActivateCard} onDrop={onDrop}/>
-    </div>
+    <Routes>
+
+    <Route path='/' element={<Welcome navigate={navigate}/>} />
+   
+    <Route path='/dashboard' element={<Dashboard setTasks={setTasks} section='To do' task={task} handleDelete={handleDelete} setActivateCard={setActivateCard} onDrop={onDrop}/>}/>
+    
+    </Routes>
     
   </div>
   </>
